@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OG HOSTING</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101810;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#183b25;text-align:center}
+header h1{margin:0;color:#65e68c}
+header p{color:#c4e5cd}
+main{max-width:650px;margin:35px auto;padding:15px}
+.card{background:#1b2b20;padding:22px;border-radius:15px;margin-bottom:18px}
+h2{color:#75e898}
+button,select,input{width:100%;padding:13px;margin-top:12px;border:0;border-radius:8px;font-size:16px}
+button{background:#38bd65;color:#07160b;font-weight:bold}
+input,select{background:#263c2c;color:white}
+.small{color:#a9c5b0;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>OG HOSTING</h1>
+<p>YOUR WORLD. YOUR SERVER.</p>
+</header>
+<main>
+<div class="card">
+<h2>Create Your Server</h2>
+<label>Server Name</label>
+<input id="serverName" placeholder="My Minecraft Server">
+<label>Edition</label>
+<select id="edition">
+<option>Java Edition</option>
+<option>Bedrock Edition</option>
+</select>
+<label>Version</label>
+<select id="version">
+<option>Latest Stable</option>
+<option>1.21</option>
+</select>
+<button onclick="createServer()">Create Server</button>
+<p class="small" id="message">Create your own server dashboard.</p>
+</div>
+<div class="card">
+<h2>My Servers</h2>
+<div id="servers">No servers created yet.</div>
+</div>
+<p class="small">OG HOSTING © 2026</p>
+</main>
+<script>
+function createServer(){
+let name=document.getElementById("serverName").value.trim();
+let edition=document.getElementById("edition").value;
+if(!name){
+document.getElementById("message").textContent="Please enter a server name.";
+return;
+}
+let server=document.createElement("div");
+server.className="card";
+let title=document.createElement("b");
+title.textContent=name;
+let info=document.createElement("p");
+info.textContent=edition+" | Demo server";
+server.append(title,info);
+document.getElementById("servers").append(server);
+document.getElementById("message").textContent="Demo server created!";
+document.getElementById("serverName").value="";
+}
+</script>
+</body>
+</html>
